@@ -5,12 +5,17 @@ export default function Header() {
     <header className="border-b border-zinc-200 bg-white">
       <nav className="mx-auto flex max-w-3xl items-center justify-between p-4">
         <Link href="/" className="text-lg font-bold">
-          Nom de l&apos;application
+          Mon Carnet d&apos;entraînement
         </Link>
         <ul className="flex gap-4">
           <li>
             <Link href="/" className="hover:underline">
-              Accueil
+              Mes séances
+            </Link>
+          </li>
+          <li>
+            <Link href="/workouts/new" className="hover:underline">
+              Ajouter une séance
             </Link>
           </li>
         </ul>
