@@ -1,13 +1,20 @@
-// Décrire ici les tables avec Drizzle, puis lancer "npx drizzle-kit push".
-// Exemple :
-//
-// import { pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
-//
-// export const itemsTable = pgTable("items", {
-//   id: serial().primaryKey(),
-//   name: varchar({ length: 255 }).notNull(),
-//   description: text().notNull(),
-//   createdAt: timestamp().notNull().defaultNow(),
-// });
+import {
+  date,
+  integer,
+  pgTable,
+  real,
+  serial,
+  text,
+  timestamp,
+  varchar,
+} from "drizzle-orm/pg-core";
 
-export {};
+export const workoutsTable = pgTable("workouts", {
+  id: serial().primaryKey(),
+  sport: varchar({ length: 50 }).notNull(),
+  workoutDate: date().notNull(),
+  duration: integer().notNull(),
+  distance: real(),
+  comment: text(),
+  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+});
